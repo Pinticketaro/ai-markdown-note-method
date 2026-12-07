@@ -86,9 +86,9 @@ If you use a file-capable AI agent (such as Claude Code or Codex), you can simpl
 
 Everything works with plain Markdown and zero plugins, but if you use Obsidian, these optional helpers make daily note-taking smoother:
 
+- **[Power Editor](https://obsidian.md/plugins?id=powereditor) (top recommendation, community plugin)**: Adds a visual WYSIWYG toolbar, `/` slash commands, and block drag handles while keeping your files strictly as plain Markdown (open in Obsidian via `obsidian://show-plugin?id=powereditor`).
 - **Templates (Obsidian core plugin)**: Point it to `note-template.md` to insert the 4-section structure into a new note with one command.
 - **Outliner (community plugin)**: Makes reordering and folding indented bullet lists effortless—a great match for the 3-level outline format.
-- **Editing Toolbar (community plugin)**: Handy if you prefer toolbar buttons over typing Markdown syntax manually.
 - **Templater (community plugin)**: Useful if you want dates or titles filled in automatically when creating a note.
 
 ### Mix and Match (Partial Adoption)
