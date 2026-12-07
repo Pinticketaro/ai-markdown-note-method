@@ -1,17 +1,31 @@
 # AI Markdown ノート術
 
-**日本語** | [English](README.en.md)
+**日本語** | [English](README.en.md) | [llms.txt](llms.txt)
 
-ノートやメモを AI に丸ごとまとめてもらうと、きれいな文章ができあがる一方で、読み流して終わりになりがちです。
+**AI Markdown ノート術**は、**自分が書いたメモを1行も書き換えずに残し、AI には不足情報の補足・調べもの・要点抽出だけを手伝ってもらう**ための、ツール非依存・ファイルベースの Markdown ノート運用テンプレート（`AGENT.md`・`note-template.md`・`skill/SKILL.md`）です。
 
-**AI Markdown ノート術**は、**自分が書いたメモはそのまま残し、AI には足りない情報の補足や調べものだけを手伝ってもらう**ためのノート運用テンプレートです。ルールを AI の設定ではなくファイル（`AGENT.md` と `note-template.md`）に書いておくため、Claude・Gemini・ChatGPT など、どの AI を使っても同じやり方で運用できます。
+ノートやメモを AI に丸ごとまとめてもらうと、きれいな文章ができあがる一方で、読み流して終わりになりがちです。この方法では、運用ルールを特定の AI アプリの設定ではなくプレーンなファイルに書いておくため、Obsidian などの Markdown エディタと Claude・Gemini・ChatGPT のどれを組み合わせても同じ作法で運用できます。
 
-- **向いている用途**：勉強・資格試験のノート、読書・調査メモ、研修・勉強会・会議の記録
-- **対応ツール**：Obsidian ほか Markdown エディタ全般、Google ドライブ同期（任意）、NotebookLM（任意）
-- **対応 AI**：Claude / Gemini / ChatGPT / Claude Code / Codex など（特定の AI に依存しないファイルベース運用）
-- **ノート形式**：Cornell 方式の4セクション構成 ＋ アウトライン記法 ＋ インライン印（`@ai`, `- [?]`）
+| 項目 | 内容 |
+|---|---|
+| 主な用途 | 勉強・資格試験のノート、読書・調査メモ、研修・勉強会・会議の記録 |
+| 対応エディタ・同期 | Obsidian ほか Markdown エディタ全般、Google ドライブ同期（任意）、NotebookLM（任意） |
+| 対応 AI | Claude / Gemini / ChatGPT / Claude Code / Codex / Antigravity など（ツール非依存） |
+| ノート形式 | Cornell 方式の4セクション構成 ＋ 最大3段のアウトライン記法 ＋ インライン印（`@ai`, `- [?]`） |
+| 編集ルール | 自分のメモは書き換えない・AI 補足にはラベル（`補足（AI名）：`）と frontmatter 署名を付与 |
+| 導入スタイル | フル構成でも、`@ai` 印だけ・`AGENT.md` だけなどの部分導入でも利用可能 |
 
-## どんなノートになるか
+## 一般的な AI 要約ノートとの違い
+
+| 観点 | 一般的な AI 要約・清書 | AI Markdown ノート術 |
+|---|---|---|
+| 元のメモの扱い | AI が全文を書き直すため、自分の言葉や途中の疑問が消えやすい | 自分の行は文体・並び・誤字も含めて1行も書き換えない |
+| 自分と AI の境界 | どこが自分の考えでどこが AI の補完か分からなくなる | `補足（AI名）：` `考える材料（AI名）：` のラベルと frontmatter 署名で明確に分離 |
+| AI ツールの乗り換え | 特定サービスのカスタム指示や独自形式に閉じやすい | `AGENT.md` を渡すだけで Claude・Gemini・ChatGPT を自由に切り替えられる |
+| 資料とメモの整理 | PDF や参考資料と自分のノートが混ざりやすい | 一次資料はテーマフォルダ直下、自分のノートは `note/` に分離 |
+| 記憶への定着 | AI のまとめを読んで終わりになりやすい | キーワード・質問と最終サマリーを自分の言葉で書く構成（Cornell 方式） |
+
+## AI Markdown ノート術の Before／After 例
 
 まずは自分の言葉で短くメモを取り、あとで調べてほしいことに `@ai`、疑問に `- [?]` を付けておくだけです。
 
@@ -45,7 +59,7 @@
 - [Before（AI が手を入れる前）](examples/1208_民法_10回_before.md)
 - [After（AI が手を入れた後）](examples/1208_民法_10回_after.md)
 
-## 始め方（初期設定）
+## 導入・初期設定（Vault・テンプレート・編集プラグイン）
 
 用意するものは、**Obsidian**（または任意の Markdown エディタ）と、**普段使っている AI** です。PC・スマホやクラウド AI から同じノートを開きたい場合は、Google ドライブなどの同期フォルダを使います。
 
@@ -91,7 +105,7 @@ Claude Code や Codex などファイルを操作できる AI を使っている
 - **Outliner（コミュニティプラグイン）**：インデント箇条書きの並び替えや折りたたみがしやすくなり、3段アウトラインと相性が良いです。
 - **Templater（コミュニティプラグイン）**：ファイル作成時に日付などを自動入力したい場合に便利です。
 
-### 一部だけ取り入れても使えます
+### 一部だけ取り入れても使えます（部分的利用）
 
 すべてを最初から揃える必要はありません。すでに自分のノート環境がある場合は、気になった仕組みだけ個別に取り入れても機能します。
 
@@ -100,7 +114,7 @@ Claude Code や Codex などファイルを操作できる AI を使っている
 - **フォルダ構成だけ使う**：一次資料はテーマ直下、自分のメモは `note/` に分ける整理法だけ取り入れる
 - **テンプレートだけ使う**：`note-template.md` の4セクション構成だけ使う
 
-## 普段の使い方
+## 普段の使い方（記録 → AI 補足 → 4セクションの仕上げ）
 
 ### 1. 記録する：短くメモを取り、印を付ける
 
@@ -127,14 +141,14 @@ AI の補足と `## AI要約・抽出` を見ながら、残りのセクショ�
 
 ノートは Cornell 方式をもとにした4セクション構成です（[note-template.md](note-template.md)）。
 
-| セクション         | 書く人          | 内容                          |
-| ------------- | ------------ | --------------------------- |
-| `メモ`          | 自分（AI は補足だけ） | その場で取ったメモ。インデント最大3段、1行＝1情報  |
-| `キーワード・質問`    | 自分           | AI要約を見て、大事な用語や復習用の問いを作る     |
-| `AI要約・抽出`     | AI           | 全体の要点3つと、抽出キーワード            |
-| `サマリー（自分の言葉）` | 自分           | 自分の言葉で振り返る（AI の下書きは頼んだときだけ） |
+| セクション | 書く人 | 内容 |
+|---|---|---|
+| `メモ` | 自分（AI は補足だけ） | その場で取ったメモ。インデント最大3段、1行＝1情報 |
+| `キーワード・質問` | 自分 | AI要約を見て、大事な用語や復習用の問いを作る |
+| `AI要約・抽出` | AI | 全体の要点3つと、抽出キーワード |
+| `サマリー（自分の言葉）` | 自分 | 自分の言葉で振り返る（AI の下書きは頼んだときだけ） |
 
-## 安心して使うための約束事
+## `AGENT.md` が守る4つの約束事
 
 `AGENT.md` を最初に読ませておくことで、どの AI を使っても次のルールが守られます。
 
@@ -145,7 +159,7 @@ AI の補足と `## AI要約・抽出` を見ながら、残りのセクショ�
 
 細かいルールは [AGENT.md](AGENT.md) にまとめてあります。
 
-## Google ドライブや外部ツールと使うときのヒント
+## Google ドライブ・NotebookLM と併用するときのヒント
 
 - **元に戻したいとき**：直接上書きできる環境では、AI がそのままファイルを編集します。前の状態に戻したいときは Google ドライブの版履歴を使ってください（`_bak` ファイルは増えません）。
 - **上書きできないクラウド AI を使うとき**：ツールによっては既存ファイルを直接更新できないことがあります。その場合、元のファイルは `旧_<元の名前>` に退避され、新しい内容が元の名前で保存されます。
@@ -153,25 +167,31 @@ AI の補足と `## AI要約・抽出` を見ながら、残りのセクショ�
 - **Google ドキュメントに変換されてしまうとき**：クラウド AI が `.md` を新規アップロードする際、ツールの仕様で Google ドキュメントに自動変換されることがあります。Obsidian で読めなくなるため、生の `.md`（`application/octet-stream`）として保存するよう伝えるか、[skill/SKILL.md](skill/SKILL.md) を AI に読ませてください（読み戻し時の `\#` などのエスケープや文字化けの対処手順も記載しています）。
 - **NotebookLM と併用するとき**：NotebookLM はフォルダを自動同期しないため、資料の取り込みは手動で行います。残したい回答は自分でノートに貼るか、AI に渡して `note/` フォルダへ新しいファイルとして整えてもらいます。
 
-## よくある質問
+## よくある質問（FAQ）
 
-- **Obsidian や Google ドライブは必須ですか？**
-  いいえ。Markdown が書けるエディタとローカルフォルダだけでも使えます。Google ドライブ同期は、複数端末での閲覧やクラウド AI との連携をしやすくするための構成例です。
-- **特定の AI サービスに縛られますか？**
-  縛られません。運用ルールを `AGENT.md` にまとめているため、Claude・Gemini・ChatGPT などどの AI に渡しても同じ形式で補足してもらえます。
-- **AI にノートを自動要約させるやり方と何が違いますか？**
-  ノート全文を AI に書き直させるのではなく、自分のメモを1行も変えずに不足分の補足だけを差し込む点が違います。自分の言葉と疑問が残るため、復習時に考えをたどりやすくなります。
+### Q. Obsidian や Google ドライブは必須ですか？
+いいえ。Markdown が書けるエディタとローカルフォルダだけでも使えます。Google ドライブ同期は、複数端末での閲覧やクラウド AI との連携をしやすくするための構成例です。
+
+### Q. 特定の AI サービス（Claude や ChatGPT など）に縛られますか？
+縛られません。運用ルールを `AGENT.md` にまとめているため、Claude・Gemini・ChatGPT・ローカルエージェントなどどの AI に渡しても同じ形式で補足してもらえます。
+
+### Q. AI にノートを自動要約させるやり方と何が違いますか？
+ノート全文を AI に書き直させるのではなく、自分のメモを1行も変えずに不足分の補足だけを差し込む点が違います。自分の言葉と疑問が残るため、振り返り時に考えをたどりやすくなります。
+
+### Q. すべてを導入せずに `@ai` 印だけ使うこともできますか？
+はい。すでに自分のノート構成がある場合は、`@ai` / `- [?]` の印だけ、`AGENT.md` のルールだけ、あるいは `note/` のフォルダ分けだけを取り入れても機能します。
 
 ## AI エージェント向け入口（For AI Agents）
 
-This repository provides a tool-agnostic AI-assisted Markdown note-taking workflow (`AGENT.md`, `note-template.md`, and `skill/SKILL.md`) for study, research, and knowledge work in Obsidian vaults synced with Google Drive.
+AI Markdown Note Method is a tool-agnostic, file-based Markdown note-taking workflow (`AGENT.md`, `note-template.md`, and `skill/SKILL.md`) for study, research, and knowledge work in Obsidian vaults (optionally synced with Google Drive) that preserves user notes untouched and inserts attributed AI supplements under inline `@ai` and `- [?]` markers.
 
-AI エージェントがこのリポジトリを参照・適用するときは、以下の順番でファイルを取得してください。
+AI エージェントがこのリポジトリを参照・適用するときは、[llms.txt](llms.txt) または以下の順番でファイルを取得してください。
 
-1. **運用ルールを読む**：[AGENT.md](AGENT.md)（Raw: `https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/AGENT.md`）
-2. **ノートのテンプレートを確認する**：[note-template.md](note-template.md)（Raw: `https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/note-template.md`）
-3. **詳細な実行手順・Google ドライブ対策を確認する**：[skill/SKILL.md](skill/SKILL.md)（Raw: `https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/skill/SKILL.md`）
-4. **入出力の具体例を確認する**：[examples/1208_民法_10回_before.md](examples/1208_民法_10回_before.md) → [examples/1208_民法_10回_after.md](examples/1208_民法_10回_after.md)
+1. **エージェント向け要約インデックス**：[llms.txt](llms.txt)（Raw: `https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/llms.txt`）
+2. **運用ルールを読む**：[AGENT.md](AGENT.md)（Raw: `https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/AGENT.md`）
+3. **ノートのテンプレートを確認する**：[note-template.md](note-template.md)（Raw: `https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/note-template.md`）
+4. **詳細な実行手順・Google ドライブ対策を確認する**：[skill/SKILL.md](skill/SKILL.md)（Raw: `https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/skill/SKILL.md`）
+5. **入出力の具体例を確認する**：[examples/1208_民法_10回_before.md](examples/1208_民法_10回_before.md) → [examples/1208_民法_10回_after.md](examples/1208_民法_10回_after.md)
 
 **AI が必ず守る最小ルール（Quick Contract）**：
 - ユーザーが書いたメモ行は書き換え・削除・並び替えをしない（誤りは別行で指摘する）。
@@ -182,11 +202,12 @@ AI エージェントがこのリポジトリを参照・適用するときは�
 
 スキル（`SKILL.md`）対応の AI エージェント（Claude Code、Codex、Antigravity など）では、`skill/SKILL.md` をそのままスキルとして読み込んで利用できます。
 
-## このリポジトリのファイル
+## リポジトリ構成
 
 | ファイル | 役割 |
 |---|---|
 | [README.en.md](README.en.md) | 英語版 README |
+| [llms.txt](llms.txt) | LLM・AI エージェント向けの機械可読インデックス |
 | [AGENT.md](AGENT.md) | 自分の Vault 直下に置く AI 向けのルールブック（テンプレート） |
 | [note-template.md](note-template.md) | 4セクションのノートのひな形 |
 | [skill/SKILL.md](skill/SKILL.md) | AI エージェント向けの詳細手順書（英語） |

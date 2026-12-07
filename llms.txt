@@ -1,0 +1,25 @@
+# AI Markdown Note Method
+
+> Tool-agnostic, file-based Markdown note-taking workflow (`AGENT.md`, `note-template.md`, `skill/SKILL.md`) for Obsidian vaults (optionally synced with Google Drive) that keeps every line of user notes untouched and lets any AI (Claude, Gemini, ChatGPT, Claude Code, Codex, Antigravity) insert attributed supplements beneath inline `@ai` and `- [?]` markers.
+
+## Core Documentation
+
+- [README (Japanese)](https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/README.md): User-facing guide, comparison table, setup, recommended Obsidian plugins (Power Editor, Templates, Outliner, Templater), partial adoption options, workflow, FAQ, and AI agent contract.
+- [README (English)](https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/README.en.md): Full English documentation.
+- [AGENT.md](https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/AGENT.md): Canonical vault-root rulebook template that every AI reads first.
+- [note-template.md](https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/note-template.md): Cornell-style 4-section Markdown note template (`メモ`, `キーワード・質問`, `AI要約・抽出`, `サマリー（自分の言葉）`).
+- [skill/SKILL.md](https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/skill/SKILL.md): Detailed AI agent skill specification in English, including Google Drive raw `.md` upload (`application/octet-stream`) and read-back escape cleanup rules.
+
+## Examples
+
+- [Before (raw notes, Japanese)](https://github.com/Pinticketaro/ai-markdown-note-method/blob/main/examples/1208_%E6%B0%91%E6%B3%95_10%E5%9B%9E_before.md): User memo with `@ai` and `- [?]` markers before AI processing.
+- [After (AI supplemented, Japanese)](https://github.com/Pinticketaro/ai-markdown-note-method/blob/main/examples/1208_%E6%B0%91%E6%B3%95_10%E5%9B%9E_after.md): Same note after AI processing with zero user lines altered.
+
+## Quick Contract for AI Agents
+
+- Never rewrite, delete, or reorder user-written memo lines; note factual errors on a separate line.
+- Always process `@ai` (or `@<agent>`) lines and insert attributed supplements directly underneath (`補足（AI名）：…` / `Note (AI): …`).
+- Only add hints under `- [?]` lines when explicitly asked (`考える材料（AI名）：…` / `Food for thought (AI): …`).
+- Record `written_by` and `instructed_by` in YAML frontmatter whenever creating or editing a file.
+- Separate external sources (`<Topic>/`) from user notes (`<Topic>/note/`). Never touch `.obsidian/`, never delete or move files without explicit instruction, and do not ghostwrite finished deliverables.
+- When uploading raw `.md` files to Google Drive in create-only cloud environments, archive the old file as `旧_<filename>` and upload as `application/octet-stream` to prevent Google Docs auto-conversion.

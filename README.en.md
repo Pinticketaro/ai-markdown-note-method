@@ -1,17 +1,31 @@
 # AI Markdown Note Method
 
-[日本語](README.md) | **English**
+[日本語](README.md) | **English** | [llms.txt](llms.txt)
 
-When you ask an AI to rewrite or summarize your notes from scratch, the output looks polished—but it is easy to skim once and forget.
+**AI Markdown Note Method** is a tool-agnostic, file-based Markdown note-taking workflow (`AGENT.md`, `note-template.md`, and `skill/SKILL.md`) that **keeps every line of your own notes untouched while letting any AI insert targeted supplements, look up details, and extract key points** directly beneath inline `@ai` and `- [?]` markers.
 
-**AI Markdown Note Method** is a lightweight, file-based workflow that **keeps your own notes untouched and lets AI only fill in missing context, look up details, and extract key points**. Because the rules live in plain files (`AGENT.md` and `note-template.md`) rather than in a specific app's settings, you can use the exact same workflow with Claude, Gemini, ChatGPT, or any coding/file-capable AI agent.
+When you ask an AI to rewrite or summarize your notes from scratch, the output looks polished—but it is easy to skim once and forget. Because this workflow stores its rules in plain files rather than inside a single app's settings, you get the exact same behavior across Obsidian (or any Markdown editor) and Claude, Gemini, ChatGPT, or file-capable AI agents.
 
-- **Great for**: study and exam prep notes, reading and research memos, workshops, and meeting notes
-- **Tools**: Obsidian or any Markdown editor, optional Google Drive sync, optional NotebookLM
-- **Compatible AIs**: Claude, Gemini, ChatGPT, Claude Code, Codex, and other file-based AI agents (no vendor lock-in)
-- **Format**: Cornell-style 4-section outline + inline markers (`@ai`, `- [?]`)
+| Attribute | Details |
+|---|---|
+| Primary use cases | Study & exam prep notes, reading & research memos, workshops, and meeting notes |
+| Editors & sync | Obsidian or any Markdown editor, optional Google Drive sync, optional NotebookLM |
+| Compatible AIs | Claude, Gemini, ChatGPT, Claude Code, Codex, Antigravity, and other AI agents |
+| Note format | Cornell-style 4-section template + 3-level outline + inline markers (`@ai`, `- [?]`) |
+| Editing contract | Never overwrite user lines; clearly label AI supplements and record YAML frontmatter attribution |
+| Adoption style | Works as a complete vault setup or à la carte (markers only, rules only, folder layout only, or template only) |
 
-## What It Looks Like
+## How It Differs from Standard AI Note Summarizers
+
+| Dimension | Standard AI Summarizer / Rewriter | AI Markdown Note Method |
+|---|---|---|
+| Your original notes | Replaced by AI prose; your wording and open questions disappear | Every line you wrote stays intact (wording, order, even typos) |
+| Human vs. AI boundary | Hard to tell what you thought vs. what the AI generated | Explicit prefixes (`Note (AI):`, `補足（AI名）：`) + YAML frontmatter (`written_by`, `instructed_by`) |
+| AI portability | Locked into one tool's custom instructions or proprietary format | Portable `AGENT.md` works identically across Claude, Gemini, ChatGPT, and local agents |
+| Source organization | Reference PDFs and personal notes get mixed together | External sources live at `<Topic>/`; your notes live exclusively in `<Topic>/note/` |
+| Retention | Easy to skim passively and forget | Cornell-style sections prompt you to write keywords, questions, and your own final summary |
+
+## Before & After Example
 
 While taking notes, write brief bullets in your own words and drop inline markers wherever you want help later: `@ai` for things to look up or expand on, and `- [?]` for open questions.
 
@@ -45,7 +59,7 @@ Full sample notes (in Japanese, civil law topic):
 - [Before (raw notes)](examples/1208_民法_10回_before.md)
 - [After (AI supplemented)](examples/1208_民法_10回_after.md)
 
-## Getting Started
+## Setup & Initial Configuration (Vault, Template & Editing Plugins)
 
 All you need is **Obsidian** (or any Markdown editor) and **your preferred AI**. If you want to access the same files across devices or from cloud AIs, place your vault inside a synced folder such as Google Drive.
 
@@ -100,7 +114,7 @@ You do not need to adopt the entire setup at once. If you already have your own 
 - **Folder layout only**: Separate external source files at the topic root from your own notes inside `note/`.
 - **Template only**: Use the 4-section structure in `note-template.md` on its own.
 
-## Daily Workflow
+## Daily Workflow (Capture → AI Supplement → 4-Section Consolidation)
 
 ### 1. Capture: Jot Down Short Bullets and Markers
 
@@ -134,7 +148,7 @@ The note follows a Cornell-style 4-section structure ([note-template.md](note-te
 | `AI要約・抽出` (AI Summary & Keywords) | AI | ~3 key takeaways and extracted keywords |
 | `サマリー（自分の言葉）` (Summary in Your Own Words) | You | Your own synthesis (AI only drafts this if explicitly asked) |
 
-## Built-in Guardrails
+## Four Guardrails Enforced by `AGENT.md`
 
 Having every AI read `AGENT.md` first guarantees consistent behavior across tools:
 
@@ -145,7 +159,7 @@ Having every AI read `AGENT.md` first guarantees consistent behavior across tool
 
 See [AGENT.md](AGENT.md) for the complete rulebook (you can customize it freely).
 
-## Tips for Google Drive & External Tools
+## Tips for Google Drive & NotebookLM
 
 - **Version recovery**: When an AI can edit files in place, rely on Google Drive's version history to roll back changes (no `_bak` clutter).
 - **Cloud AIs that cannot overwrite `.md` files**: Some cloud integrations can only create new files. In those environments, the previous file is archived as `旧_<original_name>` (or `old_<original_name>`) and the updated file is saved under the original filename.
@@ -155,23 +169,29 @@ See [AGENT.md](AGENT.md) for the complete rulebook (you can customize it freely)
 
 ## FAQ
 
-- **Are Obsidian and Google Drive required?**
-  No. Any Markdown editor and local folder will work. Google Drive sync is simply an optional setup that makes cross-device access and cloud AI integration convenient.
-- **Does this lock me into a specific AI like Claude or ChatGPT?**
-  No. Because the rules live in `AGENT.md`, you can switch between Claude, Gemini, ChatGPT, or local agents at any time and get consistent results.
-- **How is this different from standard AI note summarizers?**
-  Instead of replacing your notes with an AI-generated summary, this method preserves every line you wrote and only inserts targeted supplements underneath your markers—so your own questions and thought process stay front and center.
+### Q. Are Obsidian and Google Drive required?
+No. Any Markdown editor and local folder will work. Google Drive sync is simply an optional setup that makes cross-device access and cloud AI integration convenient.
+
+### Q. Does this lock me into a specific AI like Claude or ChatGPT?
+No. Because the rules live in `AGENT.md`, you can switch between Claude, Gemini, ChatGPT, or local agents at any time and get consistent results.
+
+### Q. How is this different from standard AI note summarizers?
+Instead of replacing your notes with an AI-generated summary, this method preserves every line you wrote and only inserts targeted supplements underneath your markers—so your own questions and thought process stay front and center.
+
+### Q. Can I adopt only one part, such as the `@ai` markers?
+Yes. You can use just the `@ai` / `- [?]` markers, just the `AGENT.md` non-destructive rules, just the `<Topic>/note/` folder layout, or just the 4-section template.
 
 ## For AI Agents
 
-This repository provides a tool-agnostic AI-assisted Markdown note-taking workflow (`AGENT.md`, `note-template.md`, and `skill/SKILL.md`) for study, research, and knowledge work in Obsidian vaults synced with Google Drive.
+AI Markdown Note Method is a tool-agnostic, file-based Markdown note-taking workflow (`AGENT.md`, `note-template.md`, and `skill/SKILL.md`) for study, research, and knowledge work in Obsidian vaults (optionally synced with Google Drive) that preserves user notes untouched and inserts attributed AI supplements under inline `@ai` and `- [?]` markers.
 
-When referencing or applying this workflow, fetch files in the following order:
+When referencing or applying this workflow, read [llms.txt](llms.txt) or fetch files in this order:
 
-1. **Operating rules**: [AGENT.md](AGENT.md) (Raw: `https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/AGENT.md`)
-2. **Note template**: [note-template.md](note-template.md) (Raw: `https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/note-template.md`)
-3. **Full agent skill & Google Drive sync spec (English)**: [skill/SKILL.md](skill/SKILL.md) (Raw: `https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/skill/SKILL.md`)
-4. **Before/After examples (Japanese)**: [examples/1208_民法_10回_before.md](examples/1208_民法_10回_before.md) → [examples/1208_民法_10回_after.md](examples/1208_民法_10回_after.md)
+1. **LLM-friendly index**: [llms.txt](llms.txt) (Raw: `https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/llms.txt`)
+2. **Operating rules**: [AGENT.md](AGENT.md) (Raw: `https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/AGENT.md`)
+3. **Note template**: [note-template.md](note-template.md) (Raw: `https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/note-template.md`)
+4. **Full agent skill & Google Drive sync spec (English)**: [skill/SKILL.md](skill/SKILL.md) (Raw: `https://raw.githubusercontent.com/Pinticketaro/ai-markdown-note-method/main/skill/SKILL.md`)
+5. **Before/After examples (Japanese)**: [examples/1208_民法_10回_before.md](examples/1208_民法_10回_before.md) → [examples/1208_民法_10回_after.md](examples/1208_民法_10回_after.md)
 
 **Quick Contract (non-negotiable invariants)**:
 - Never rewrite, delete, or reorder user-written memo lines (point out factual errors on a separate line).
@@ -182,11 +202,12 @@ When referencing or applying this workflow, fetch files in the following order:
 
 Agents that support `SKILL.md` (Claude Code, Codex, Antigravity, etc.) can load `skill/SKILL.md` directly.
 
-## Files in This Repository
+## Repository Structure
 
 | File | Description |
 |---|---|
 | [README.md](README.md) | Japanese README |
+| [llms.txt](llms.txt) | Machine-readable index for LLMs and AI agents |
 | [AGENT.md](AGENT.md) | Vault-root rulebook template for AI agents (Japanese; customizable) |
 | [note-template.md](note-template.md) | 4-section Markdown note template (Japanese; customizable) |
 | [skill/SKILL.md](skill/SKILL.md) | Detailed AI agent workflow specification (English) |
